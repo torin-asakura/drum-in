@@ -76,10 +76,13 @@ jobs:
         env:
           SKILLS_NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDPRESS_GRAPHQL_URL: ${{ steps.wordpress.outputs.endpoint }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ vars.GLITCHTIP_DRUMIN_DSN }}
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT: Production
+          NEXT_PUBLIC_SENTRY_RELEASE: ${{ github.sha }}
           WORDPRESS_HOSTS: ${{ steps.wordpress.outputs.hosts }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/drum-instructor-landing-renderer-entrypoint:$GITHUB_SHA-arm64"
-          args=(build "$image" --builder ghcr.io/atls/builder-base:24 --buildpack ghcr.io/atls/buildpack-yarn-workspace:24 --path "$GITHUB_WORKSPACE" --env WORKSPACE=@landing/renderer-entrypoint --env SKILLS_NPM_TOKEN --env WORDPRESS_GRAPHQL_URL --env YARN_PNP_ENABLE_ESM_LOADER=false --trust-builder)
+          args=(build "$image" --builder ghcr.io/atls/builder-base:24 --buildpack ghcr.io/atls/buildpack-yarn-workspace:24 --path "$GITHUB_WORKSPACE" --env WORKSPACE=@landing/renderer-entrypoint --env SKILLS_NPM_TOKEN --env WORDPRESS_GRAPHQL_URL --env NEXT_PUBLIC_SENTRY_DSN --env NEXT_PUBLIC_SENTRY_ENVIRONMENT --env NEXT_PUBLIC_SENTRY_RELEASE --env YARN_PNP_ENABLE_ESM_LOADER=false --trust-builder)
           if [ -n "$WORDPRESS_HOSTS" ]; then
             args+=(--volume "$WORDPRESS_HOSTS:/etc/hosts:ro")
           fi
