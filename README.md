@@ -22,12 +22,6 @@ to pulls.
 
 ## Production delivery
 
-The ARM64 build reads the public, password-free GlitchTip DSN from the
-`GLITCHTIP_DRUMIN_DSN` repository variable and embeds it with the commit SHA
-and Production environment for browser reporting. A missing variable disables
-browser delivery. The running renderer separately reads `SENTRY_DSN`,
-`SENTRY_RELEASE`, and `SENTRY_ENVIRONMENT`; the release must match the image
-commit. Never put a GlitchTip auth token in these public build variables.
 
 The ARM64 workflow builds `@landing/renderer-entrypoint` with the maintained
 ATLS Node 24 builder and Yarn workspace buildpack. Pull requests build locally

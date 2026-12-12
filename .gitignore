@@ -29,6 +29,9 @@ build/Release
 # Dependency directory
 node_modules
 .yarn-cache
+.yarn/cache/
+.pnp.cjs
+.pnp.loader.mjs
 
 # Optional npm cache directory
 .npm
