@@ -1,7 +1,9 @@
 /**
  * @type { import('next').NextConfig}
  */
-module.exports = {
+const { withSentryConfig } = require('@sentry/nextjs')
+
+const nextConfig = {
   experimental: {
     externalDir: true,
     swcFileReading: false,
@@ -21,3 +23,5 @@ module.exports = {
     return config
   },
 }
+
+module.exports = withSentryConfig(nextConfig, { silent: true }, { hideSourceMaps: true })
