@@ -7,10 +7,6 @@ Sentry.init({
   enabled: Boolean(process.env.SENTRY_DSN),
   sendDefaultPii: false,
   beforeSend(event) {
-    delete event.user
-    delete event.request
-    delete event.breadcrumbs
-    delete event.extra
-    return event
+    return { ...event, user: undefined, request: undefined, breadcrumbs: undefined, extra: undefined }
   },
 })
