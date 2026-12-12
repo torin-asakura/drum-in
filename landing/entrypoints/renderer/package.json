@@ -15,6 +15,7 @@
     "@emotion/css": "11.11.0",
     "@emotion/react": "11.9.3",
     "@emotion/styled": "11.9.3",
+    "@sentry/nextjs": "7.120.4",
     "@types/uniqid": "5.3.2",
     "graphql": "15.5.1",
     "locomotive-scroll": "4.1.4",
